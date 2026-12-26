@@ -32,10 +32,12 @@ jobs:
         run: npm ci
 
       - name: Gerar instalador NSIS
-        run: npm run dist
+        run: npm run dist -- --publish never
 
       - name: Anexar arquivos à release
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
