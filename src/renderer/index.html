@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ModuDock Módulos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../../assets/icon.png" alt="" width="28" height="28">
+        <div>
+          <strong>ModuDock</strong>
+          <small>Módulos</small>
+        </div>
+      </div>
+      <nav id="nav" aria-label="Módulos"></nav>
+      <div class="sidebar-foot">
+        <button type="button" class="nav-item" id="settings-button" data-view="settings">
+          <span class="nav-emoji" aria-hidden="true">⚙️</span>
+          <span class="nav-label">Configurações</span>
+        </button>
+      </div>
+    </aside>
+    <main id="main">
+      <div id="views"></div>
+      <section class="view" id="settings-view" data-view="settings" hidden></section>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

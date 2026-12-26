@@ -1,0 +1,57 @@
+{
+  "name": "modudock-windows",
+  "productName": "ModuDock Módulos",
+  "version": "0.1.0",
+  "description": "Os Módulos Extras do ModuDock para Windows 10/11, sem o Connect.",
+  "type": "module",
+  "main": "src/main.js",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RbtSwift/ModuDock.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.rbtswift.modudock.windows",
+    "productName": "ModuDock Módulos",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ModuDock Módulos",
+      "artifactName": "ModuDock-Modulos-Setup-${version}.${ext}",
+      "unicode": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
